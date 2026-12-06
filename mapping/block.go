@@ -413,17 +413,24 @@ func newBlockMapper(native BlockRegistry, historical []BlockState, sortTarget bo
 			}
 		}
 	}
+	targetByName := make(map[string][]uint32)
+	for runtimeID, state := range targetStates {
+		targetByName[state.Name] = append(targetByName[state.Name], uint32(runtimeID))
+	}
 	fallbacks := make([]BlockFallback, 0)
 	for runtimeID, exact := range nativeExact {
 		if exact {
 			continue
 		}
 		state := nativeStates[runtimeID]
+		if targetRuntimeID, ok := substitute(state, targetByName, targetStates); ok {
+			nativeToTarget[runtimeID] = targetRuntimeID
+		}
 		fallbacks = append(fallbacks, BlockFallback{
 			NativeRuntimeID: uint32(runtimeID),
 			Name:            state.Name,
 			Properties:      state.Properties,
-			TargetRuntimeID: targetAir,
+			TargetRuntimeID: nativeToTarget[runtimeID],
 		})
 	}
 
@@ -513,7 +520,8 @@ func (m *BlockMapper) TargetStates() []BlockState {
 	return states
 }
 
-// Fallbacks returns every native state substituted with historical air.
+// Fallbacks returns every native state without an exact historical match,
+// mapped to a similar historical block or to air.
 func (m *BlockMapper) Fallbacks() []BlockFallback {
 	if m == nil {
 		return nil
