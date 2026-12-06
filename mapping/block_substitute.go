@@ -5,6 +5,22 @@ package mapping
 // of air. Candidates are tried in order because older registries use legacy
 // identifiers for some of them.
 var substituteBlocks = map[string][]string{
+	"minecraft:cinnabar":                {"minecraft:red_terracotta"},
+	"minecraft:leaf_litter":             {"minecraft:pink_petals"},
+	"minecraft:orange_poplar_leaves":    {"minecraft:oak_leaves"},
+	"minecraft:poplar_log":              {"minecraft:oak_log"},
+	"minecraft:poplar_planks":           {"minecraft:oak_planks"},
+	"minecraft:poplar_sapling":          {"minecraft:oak_sapling"},
+	"minecraft:poplar_wood":             {"minecraft:oak_wood"},
+	"minecraft:potent_sulfur":           {"minecraft:yellow_terracotta"},
+	"minecraft:red_poplar_leaves":       {"minecraft:oak_leaves"},
+	"minecraft:red_shrub":               {"minecraft:deadbush"},
+	"minecraft:shelf_mushroom":          {"minecraft:brown_mushroom"},
+	"minecraft:stripped_poplar_log":     {"minecraft:stripped_oak_log"},
+	"minecraft:stripped_poplar_wood":    {"minecraft:stripped_oak_wood"},
+	"minecraft:sulfur":                  {"minecraft:yellow_terracotta"},
+	"minecraft:sulfur_spike":            {"minecraft:pointed_dripstone"},
+	"minecraft:yellow_poplar_leaves":    {"minecraft:oak_leaves"},
 	"minecraft:pale_oak_log":            {"minecraft:oak_log"},
 	"minecraft:stripped_pale_oak_log":   {"minecraft:stripped_oak_log"},
 	"minecraft:pale_oak_wood":           {"minecraft:oak_wood", "minecraft:oak_log"},
